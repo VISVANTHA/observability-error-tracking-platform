@@ -1,0 +1,14 @@
+{
+  "min_count": 1,
+  "must_contain_message": "Sample observability validation failure",
+  "must_have_fields": [
+    "id",
+    "fingerprint",
+    "message",
+    "stack_trace",
+    "severity",
+    "project",
+    "environment",
+    "occurrences"
+  ]
+}

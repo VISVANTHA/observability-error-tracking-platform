@@ -1,0 +1,30 @@
+# Docker Compose for Observability / Error Tracking Platform
+# FE and BE images intentionally use different Python versions matching the branch.
+# Default template branch: Python_FE3.9_BE3.10
+
+services:
+  backend:
+    image: python:3.10-slim
+    working_dir: /app
+    volumes:
+      - ./:/app
+    environment:
+      PYTHONPATH: /app:/app/backend_python/src:/app/scripts
+      OBSERVABILITY_BRANCH: Python_FE3.9_BE3.10
+    command: python -m backend.server
+    ports:
+      - "8080:8080"
+
+  frontend:
+    image: python:3.9-slim
+    working_dir: /app
+    volumes:
+      - ./:/app
+    environment:
+      PYTHONPATH: /app/frontend_python/src
+      OBSERVABILITY_BRANCH: Python_FE3.9_BE3.10
+    command: python -m frontend.cli serve --host 0.0.0.0 --port 8081
+    ports:
+      - "8081:8081"
+    depends_on:
+      - backend

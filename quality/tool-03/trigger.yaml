@@ -1,0 +1,25 @@
+﻿# Quality tool-03 — cosmic-ray
+
+Fixture that triggers **cosmic-ray** for the Observability / Error Tracking Platform shared quality layer.
+
+## Run
+
+`ash
+bash run_cosmic_ray.sh
+# or on Windows:
+python run_cosmic_ray.py
+`
+"@ | Set-Content -Encoding utf8 (Join-Path d:\observability-error-tracking-platform\quality\tool-03 "README.md")
+  @"
+tool: cosmic-ray
+version: "latest"
+language: python
+language_version: "3.10"
+technique: "Mutation Testing"
+classification: "Mutation Testing"
+target_files:
+  - fixtures/pure_math.py
+run:
+  command: "bash run_cosmic_ray.sh"
+expects:
+  - survivors_or_killed_reported: true

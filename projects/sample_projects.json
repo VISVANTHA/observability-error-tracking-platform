@@ -1,0 +1,20 @@
+[
+  {
+    "id": "proj-checkout",
+    "name": "checkout-service",
+    "environment": "production",
+    "status": "active",
+    "errors": 0,
+    "alerts": 0,
+    "incidents": 0
+  },
+  {
+    "id": "proj-payments",
+    "name": "payments-api",
+    "environment": "staging",
+    "status": "active",
+    "errors": 0,
+    "alerts": 0,
+    "incidents": 0
+  }
+]

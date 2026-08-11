@@ -1,0 +1,25 @@
+﻿# Quality tool-06 — crosshair
+
+Fixture that triggers **crosshair** for the Observability / Error Tracking Platform shared quality layer.
+
+## Run
+
+`ash
+bash run_crosshair.sh
+# or on Windows:
+python run_crosshair.py
+`
+"@ | Set-Content -Encoding utf8 (Join-Path d:\observability-error-tracking-platform\quality\tool-06 "README.md")
+  @"
+tool: crosshair
+version: "latest"
+language: python
+language_version: "3.10"
+technique: "Symbolic Execution"
+classification: "Contract Checking"
+target_files:
+  - fixtures/contracts.py
+run:
+  command: "bash run_crosshair.sh"
+expects:
+  - analysis_invoked: true

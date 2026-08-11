@@ -1,0 +1,27 @@
+[
+  {
+    "trace_id": "tr-sample-001",
+    "span_id": "sp-root-1",
+    "parent_span": "",
+    "request": "POST /checkout",
+    "service": "checkout-service",
+    "duration": 125.4,
+    "status": "OK",
+    "spans": [
+      {"span_id": "sp-root-1", "name": "checkout", "duration": 125.4},
+      {"span_id": "sp-child-1", "name": "authorize", "duration": 62.1}
+    ]
+  },
+  {
+    "trace_id": "tr-sample-002",
+    "span_id": "sp-root-2",
+    "parent_span": "",
+    "request": "POST /pay",
+    "service": "payments-api",
+    "duration": 980.0,
+    "status": "ERROR",
+    "spans": [
+      {"span_id": "sp-root-2", "name": "pay", "duration": 980.0}
+    ]
+  }
+]

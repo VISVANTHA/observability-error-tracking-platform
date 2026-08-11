@@ -1,0 +1,20 @@
+[
+  {
+    "error_type": "ValueError",
+    "message": "Sample observability validation failure",
+    "stack_trace": "Traceback (most recent call last):\n  File \"app.py\", line 42, in handle\n    raise ValueError('Sample observability validation failure')\nValueError: Sample observability validation failure",
+    "project": "checkout-service",
+    "environment": "production",
+    "severity": "CRITICAL",
+    "status": "open"
+  },
+  {
+    "error_type": "TimeoutError",
+    "message": "Upstream payment gateway timed out",
+    "stack_trace": "Traceback (most recent call last):\n  File \"payments.py\", line 18, in charge\n    raise TimeoutError('Upstream payment gateway timed out')\nTimeoutError: Upstream payment gateway timed out",
+    "project": "payments-api",
+    "environment": "staging",
+    "severity": "HIGH",
+    "status": "open"
+  }
+]

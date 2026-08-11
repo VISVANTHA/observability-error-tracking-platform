@@ -1,0 +1,26 @@
+[
+  {
+    "level": "INFO",
+    "message": "Checkout completed successfully",
+    "service": "checkout-service",
+    "project": "checkout-service",
+    "trace_id": "tr-sample-001",
+    "request_id": "req-1001"
+  },
+  {
+    "level": "ERROR",
+    "message": "Failed to validate cart totals",
+    "service": "checkout-service",
+    "project": "checkout-service",
+    "trace_id": "tr-sample-002",
+    "request_id": "req-1002"
+  },
+  {
+    "level": "WARNING",
+    "message": "Retrying payment authorization",
+    "service": "payments-api",
+    "project": "payments-api",
+    "trace_id": "tr-sample-003",
+    "request_id": "req-1003"
+  }
+]

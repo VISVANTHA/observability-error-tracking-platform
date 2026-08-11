@@ -1,0 +1,10 @@
+application: "Observability / Error Tracking Platform"
+branch: "Python_FE3.9_BE3.10"
+frontend_python: "3.9"
+backend_python: "3.10"
+backend_host: "127.0.0.1"
+backend_port: 8080
+frontend_host: "127.0.0.1"
+frontend_port: 8081
+data_dir: "data"
+seed_on_start: true

@@ -1,0 +1,18 @@
+[
+  {
+    "event_type": "deploy",
+    "source": "ci",
+    "project": "checkout-service",
+    "service": "checkout-service",
+    "severity": "INFO",
+    "metadata": {"version": "1.4.2"}
+  },
+  {
+    "event_type": "config_change",
+    "source": "ops",
+    "project": "payments-api",
+    "service": "payments-api",
+    "severity": "WARNING",
+    "metadata": {"key": "timeout_ms", "value": 1500}
+  }
+]

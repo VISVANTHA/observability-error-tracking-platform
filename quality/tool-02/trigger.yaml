@@ -1,0 +1,25 @@
+﻿# Quality tool-02 — cognitive-ast
+
+Fixture that triggers **cognitive-ast** for the Observability / Error Tracking Platform shared quality layer.
+
+## Run
+
+`ash
+bash run_cognitive_ast.sh
+# or on Windows:
+python run_cognitive_ast.py
+`
+"@ | Set-Content -Encoding utf8 (Join-Path d:\observability-error-tracking-platform\quality\tool-02 "README.md")
+  @"
+tool: cognitive-ast
+version: "latest"
+language: python
+language_version: "3.10"
+technique: "Complexity Analysis"
+classification: "Cognitive Complexity"
+target_files:
+  - fixtures/complex_logic.py
+run:
+  command: "bash run_cognitive_ast.sh"
+expects:
+  - high_complexity_detected: true

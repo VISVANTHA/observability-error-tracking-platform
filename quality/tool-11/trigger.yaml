@@ -1,0 +1,25 @@
+﻿# Quality tool-11 — pymcdc
+
+Fixture that triggers **pymcdc** for the Observability / Error Tracking Platform shared quality layer.
+
+## Run
+
+`ash
+bash run_pymcdc.sh
+# or on Windows:
+python run_pymcdc.py
+`
+"@ | Set-Content -Encoding utf8 (Join-Path d:\observability-error-tracking-platform\quality\tool-11 "README.md")
+  @"
+tool: pymcdc
+version: "latest"
+language: python
+language_version: "3.10"
+technique: "MC/DC Analysis"
+classification: "Modified Condition Decision Coverage"
+target_files:
+  - fixtures/decision_logic.py
+run:
+  command: "bash run_pymcdc.sh"
+expects:
+  - mcdc_analysis_ran: true

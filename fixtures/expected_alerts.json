@@ -1,0 +1,5 @@
+{
+  "min_count": 1,
+  "statuses": ["ACTIVE", "ACKNOWLEDGED", "RESOLVED"],
+  "must_have_fields": ["id", "rule", "severity", "status", "triggered_at", "project", "condition"]
+}

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Observability / Error Tracking Platform</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Observability / Error Tracking Platform</h1>
+      <p class="subtitle">Live error tracking, logs, metrics, traces, alerts &amp; incidents</p>
+    </div>
+    <div class="status-grid">
+      <div class="status-card">
+        <span class="label">Application Status</span>
+        <strong id="app-status">—</strong>
+      </div>
+      <div class="status-card">
+        <span class="label">Backend Connection</span>
+        <strong id="backend-status">—</strong>
+      </div>
+      <div class="status-card">
+        <span class="label">Current Branch</span>
+        <strong id="branch-name">—</strong>
+      </div>
+      <div class="status-card">
+        <span class="label">Frontend Python</span>
+        <strong id="fe-version">—</strong>
+      </div>
+      <div class="status-card">
+        <span class="label">Backend Python</span>
+        <strong id="be-version">—</strong>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-tab="overview">Overview</button>
+    <button class="tab" data-tab="errors">Errors</button>
+    <button class="tab" data-tab="logs">Logs</button>
+    <button class="tab" data-tab="metrics">Metrics</button>
+    <button class="tab" data-tab="traces">Traces</button>
+    <button class="tab" data-tab="events">Events</button>
+    <button class="tab" data-tab="alerts">Alerts</button>
+    <button class="tab" data-tab="incidents">Incidents</button>
+    <button class="tab" data-tab="projects">Projects</button>
+  </nav>
+
+  <main>
+    <section id="panel-overview" class="panel active">
+      <div class="cards" id="overview-cards"></div>
+      <div class="cards secondary" id="overview-rates"></div>
+    </section>
+
+    <section id="panel-errors" class="panel">
+      <div class="filters">
+        <input id="filter-error-project" placeholder="Project" />
+        <input id="filter-error-env" placeholder="Environment" />
+        <select id="filter-error-severity">
+          <option value="">Severity</option>
+          <option>CRITICAL</option><option>HIGH</option><option>ERROR</option><option>MEDIUM</option><option>LOW</option>
+        </select>
+        <select id="filter-error-status">
+          <option value="">Status</option>
+          <option value="open">open</option>
+          <option value="resolved">resolved</option>
+        </select>
+        <button id="apply-error-filters">Apply</button>
+      </div>
+      <div class="split">
+        <div class="table-wrap"><table id="errors-table"><thead></thead><tbody></tbody></table></div>
+        <aside class="detail" id="error-detail"><p>Select an error to view details.</p></aside>
+      </div>
+    </section>
+
+    <section id="panel-logs" class="panel">
+      <div class="filters">
+        <input id="filter-log-q" placeholder="Search message" />
+        <select id="filter-log-level">
+          <option value="">Level</option>
+          <option>INFO</option><option>WARNING</option><option>ERROR</option><option>CRITICAL</option><option>DEBUG</option>
+        </select>
+        <button id="apply-log-filters">Apply</button>
+      </div>
+      <div class="table-wrap"><table id="logs-table"><thead></thead><tbody></tbody></table></div>
+    </section>
+
+    <section id="panel-metrics" class="panel">
+      <div class="cards" id="metric-summary"></div>
+      <div class="table-wrap"><table id="metrics-table"><thead></thead><tbody></tbody></table></div>
+    </section>
+
+    <section id="panel-traces" class="panel">
+      <div class="split">
+        <div class="table-wrap"><table id="traces-table"><thead></thead><tbody></tbody></table></div>
+        <aside class="detail" id="trace-detail"><p>Select a trace to inspect spans.</p></aside>
+      </div>
+    </section>
+
+    <section id="panel-events" class="panel">
+      <div class="split">
+        <div class="table-wrap"><table id="events-table"><thead></thead><tbody></tbody></table></div>
+        <aside class="detail" id="event-detail"><p>Select an event for details.</p></aside>
+      </div>
+    </section>
+
+    <section id="panel-alerts" class="panel">
+      <div class="table-wrap"><table id="alerts-table"><thead></thead><tbody></tbody></table></div>
+    </section>
+
+    <section id="panel-incidents" class="panel">
+      <div class="split">
+        <div class="table-wrap"><table id="incidents-table"><thead></thead><tbody></tbody></table></div>
+        <aside class="detail" id="incident-detail"><p>Select an incident to view timeline.</p></aside>
+      </div>
+    </section>
+
+    <section id="panel-projects" class="panel">
+      <div class="table-wrap"><table id="projects-table"><thead></thead><tbody></tbody></table></div>
+    </section>
+  </main>
+
+  <footer>
+    <span>API: <code id="api-url"></code></span>
+    <span>Last refresh: <span id="last-refresh">—</span></span>
+  </footer>
+  <script src="/config.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

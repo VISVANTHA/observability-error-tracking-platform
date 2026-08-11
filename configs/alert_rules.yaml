@@ -1,0 +1,22 @@
+rules:
+  - id: critical-error-rate
+    name: Critical Error Detected
+    severity: CRITICAL
+    condition:
+      type: error_severity
+      value: CRITICAL
+    create_incident: true
+  - id: high-error-count
+    name: Elevated Error Count
+    severity: HIGH
+    condition:
+      type: error_count_gte
+      value: 3
+    create_incident: false
+  - id: error-log-burst
+    name: Error Log Burst
+    severity: MEDIUM
+    condition:
+      type: log_level
+      value: ERROR
+    create_incident: false

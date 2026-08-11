@@ -1,0 +1,25 @@
+﻿# Quality tool-09 — pydriller
+
+Fixture that triggers **pydriller** for the Observability / Error Tracking Platform shared quality layer.
+
+## Run
+
+`ash
+bash run_pydriller.sh
+# or on Windows:
+python run_pydriller.py
+`
+"@ | Set-Content -Encoding utf8 (Join-Path d:\observability-error-tracking-platform\quality\tool-09 "README.md")
+  @"
+tool: pydriller
+version: "latest"
+language: python
+language_version: "3.10"
+technique: "Repository Mining"
+classification: "Commit Mining"
+target_files:
+  - fixtures/mine_repo.py
+run:
+  command: "bash run_pydriller.sh"
+expects:
+  - commits_analyzed: true

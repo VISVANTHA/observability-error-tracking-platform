@@ -1,0 +1,25 @@
+﻿# Quality tool-04 — coverage-py
+
+Fixture that triggers **coverage-py** for the Observability / Error Tracking Platform shared quality layer.
+
+## Run
+
+`ash
+bash run_coverage_py.sh
+# or on Windows:
+python run_coverage_py.py
+`
+"@ | Set-Content -Encoding utf8 (Join-Path d:\observability-error-tracking-platform\quality\tool-04 "README.md")
+  @"
+tool: coverage-py
+version: "latest"
+language: python
+language_version: "3.10"
+technique: "Code Coverage"
+classification: "Line/Branch Coverage"
+target_files:
+  - fixtures/partially_tested.py
+run:
+  command: "bash run_coverage_py.sh"
+expects:
+  - partial_coverage_detected: true

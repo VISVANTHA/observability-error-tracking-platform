@@ -1,0 +1,25 @@
+﻿# Quality tool-12 — radon-lizard
+
+Fixture that triggers **radon-lizard** for the Observability / Error Tracking Platform shared quality layer.
+
+## Run
+
+`ash
+bash run_radon_lizard.sh
+# or on Windows:
+python run_radon_lizard.py
+`
+"@ | Set-Content -Encoding utf8 (Join-Path d:\observability-error-tracking-platform\quality\tool-12 "README.md")
+  @"
+tool: radon-lizard
+version: "latest"
+language: python
+language_version: "3.10"
+technique: "Complexity Metrics"
+classification: "Cyclomatic Complexity"
+target_files:
+  - fixtures/nested_complexity.py
+run:
+  command: "bash run_radon_lizard.sh"
+expects:
+  - complexity_score_emitted: true

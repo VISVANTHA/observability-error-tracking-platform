@@ -1,0 +1,23 @@
+[
+  {
+    "name": "http.requests",
+    "value": 120,
+    "service": "checkout-service",
+    "project": "checkout-service",
+    "tags": {"route": "/checkout"}
+  },
+  {
+    "name": "http.latency_ms",
+    "value": 84.5,
+    "service": "checkout-service",
+    "project": "checkout-service",
+    "tags": {"route": "/checkout"}
+  },
+  {
+    "name": "errors.per_minute",
+    "value": 2,
+    "service": "payments-api",
+    "project": "payments-api",
+    "tags": {}
+  }
+]

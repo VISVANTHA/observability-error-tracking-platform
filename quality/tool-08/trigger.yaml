@@ -1,0 +1,25 @@
+﻿# Quality tool-08 — pip-audit
+
+Fixture that triggers **pip-audit** for the Observability / Error Tracking Platform shared quality layer.
+
+## Run
+
+`ash
+bash run_pip_audit.sh
+# or on Windows:
+python run_pip_audit.py
+`
+"@ | Set-Content -Encoding utf8 (Join-Path d:\observability-error-tracking-platform\quality\tool-08 "README.md")
+  @"
+tool: pip-audit
+version: "latest"
+language: python
+language_version: "3.10"
+technique: "Dependency Auditing"
+classification: "CVE Detection"
+target_files:
+  - fixtures/requirements.txt
+run:
+  command: "bash run_pip_audit.sh"
+expects:
+  - vulnerability_reported: true

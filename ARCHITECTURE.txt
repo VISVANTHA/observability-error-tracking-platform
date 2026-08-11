@@ -1,0 +1,95 @@
+Observability / Error Tracking Platform — Architecture
+======================================================
+
+Logical flow
+------------
+
+                         User
+                          |
+                          v
+                   HTML Dashboard
+                          |
+                          v
+                   Frontend Python
+                          |
+                          v
+                      Backend API
+                          |
+          +---------------+---------------+
+          v               v               v
+       Errors           Logs           Metrics
+          |               |               |
+          +---------------+---------------+
+                          v
+                    Event Processor
+                          |
+             +------------+------------+
+             v            v            v
+         Normalize    Fingerprint    Correlate
+             |            |            |
+             +------------+------------+
+                          v
+                       Storage
+                          |
+              +-----------+-----------+
+              v           v           v
+          Dashboard     Alerts     Incidents
+              |           |           |
+              +-----------+-----------+
+                          v
+                  Observability UI
+
+
+Components
+----------
+
+frontend_python/
+  - cli.py / dashboard.py serve HTML/CSS/JS
+  - api_client.py talks to backend
+  - web/index.html is the QA-facing dashboard
+
+backend_python/
+  - server.py ThreadingHTTPServer
+  - api.py route handlers
+  - *_manager.py domain facades
+  - platform_app.py wires ingestion → processing → storage → alerts/incidents
+
+ingestion/     Raw telemetry adapters
+processing/    normalize, fingerprint, processors
+storage/       JSON-backed Database + typed stores
+alerts/        rules, evaluator, notification channels
+incidents/     lifecycle OPEN → INVESTIGATING → MITIGATED → RESOLVED
+collectors/    application/system/runtime/custom helpers
+fixtures/      sample + expected JSON
+configs/       application, logging, alert_rules, retention
+projects/      project definitions
+quality/       shared tool-01 … tool-14 (no FE/BE duplicates)
+scripts/       seed, generators, health_check, e2e, version_utils
+
+
+Version isolation
+-----------------
+
+Branch naming: Python_FE<FE>_BE<BE> with FE != BE (exactly 20 branches).
+
+Each branch pins:
+  frontend_python/pyproject.toml  requires-python ==FE.*
+  backend_python/pyproject.toml   requires-python ==BE.*
+  configs/application.yaml        frontend_python / backend_python / branch
+
+Runtime uses separate interpreters (Windows: py -V:X.Y).
+build_all.py and run_observability_platform.py fail fast on mismatch.
+
+
+Ports
+-----
+
+Backend API : 8080
+Frontend UI : 8081
+
+
+Data
+----
+
+Persistent JSON store under data/store.json (gitignored).
+Seeded from fixtures/ when empty.

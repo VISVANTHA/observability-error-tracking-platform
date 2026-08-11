@@ -1,0 +1,25 @@
+﻿# Quality tool-05 — coverage-py-beniget
+
+Fixture that triggers **coverage-py-beniget** for the Observability / Error Tracking Platform shared quality layer.
+
+## Run
+
+`ash
+bash run_coverage_py_beniget.sh
+# or on Windows:
+python run_coverage_py_beniget.py
+`
+"@ | Set-Content -Encoding utf8 (Join-Path d:\observability-error-tracking-platform\quality\tool-05 "README.md")
+  @"
+tool: coverage-py-beniget
+version: "latest"
+language: python
+language_version: "3.10"
+technique: "Coverage + Def-Use"
+classification: "Combined Analysis"
+target_files:
+  - fixtures/combo_target.py
+run:
+  command: "bash run_coverage_py_beniget.sh"
+expects:
+  - combined_report_produced: true

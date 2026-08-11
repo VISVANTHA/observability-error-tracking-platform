@@ -1,0 +1,25 @@
+﻿# Quality tool-10 — pylint
+
+Fixture that triggers **pylint** for the Observability / Error Tracking Platform shared quality layer.
+
+## Run
+
+`ash
+bash run_pylint.sh
+# or on Windows:
+python run_pylint.py
+`
+"@ | Set-Content -Encoding utf8 (Join-Path d:\observability-error-tracking-platform\quality\tool-10 "README.md")
+  @"
+tool: pylint
+version: "latest"
+language: python
+language_version: "3.10"
+technique: "Static Code Analysis"
+classification: "Lint / Rule Violations"
+target_files:
+  - fixtures/lint_violations.py
+run:
+  command: "bash run_pylint.sh"
+expects:
+  - violations_detected: true

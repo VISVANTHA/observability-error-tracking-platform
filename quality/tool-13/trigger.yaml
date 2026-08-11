@@ -1,0 +1,25 @@
+﻿# Quality tool-13 — semgrep-bandit
+
+Fixture that triggers **semgrep-bandit** for the Observability / Error Tracking Platform shared quality layer.
+
+## Run
+
+`ash
+bash run_semgrep_bandit.sh
+# or on Windows:
+python run_semgrep_bandit.py
+`
+"@ | Set-Content -Encoding utf8 (Join-Path d:\observability-error-tracking-platform\quality\tool-13 "README.md")
+  @"
+tool: semgrep-bandit
+version: "latest"
+language: python
+language_version: "3.10"
+technique: "Security Analysis"
+classification: "SAST"
+target_files:
+  - fixtures/security_issues.py
+run:
+  command: "bash run_semgrep_bandit.sh"
+expects:
+  - security_findings_detected: true

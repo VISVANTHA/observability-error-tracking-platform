@@ -1,0 +1,8 @@
+retention_days:
+  errors: 90
+  logs: 30
+  metrics: 60
+  traces: 30
+  events: 45
+  alerts: 180
+  incidents: 365

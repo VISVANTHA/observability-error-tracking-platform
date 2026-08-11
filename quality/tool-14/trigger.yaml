@@ -1,0 +1,25 @@
+﻿# Quality tool-14 — testmon
+
+Fixture that triggers **testmon** for the Observability / Error Tracking Platform shared quality layer.
+
+## Run
+
+`ash
+bash run_testmon.sh
+# or on Windows:
+python run_testmon.py
+`
+"@ | Set-Content -Encoding utf8 (Join-Path d:\observability-error-tracking-platform\quality\tool-14 "README.md")
+  @"
+tool: testmon
+version: "latest"
+language: python
+language_version: "3.10"
+technique: "Test Selection"
+classification: "Test Impact Analysis"
+target_files:
+  - fixtures/test_sample.py
+run:
+  command: "bash run_testmon.sh"
+expects:
+  - test_selection_ran: true
