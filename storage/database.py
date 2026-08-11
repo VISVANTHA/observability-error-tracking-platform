@@ -45,7 +45,8 @@ class Database:
         return raw
 
     def _write(self, data: Dict[str, Any]) -> None:
-        tmp = self.path.with_suffix(".tmp")
+        # Unique temp name avoids concurrent writers colliding on store.tmp.
+        tmp = self.path.with_name("store-{}.tmp".format(os.getpid() + int(time.time() * 1000) % 100000))
         with tmp.open("w", encoding="utf-8") as fh:
             json.dump(data, fh, indent=2, default=str)
             fh.flush()
@@ -53,15 +54,19 @@ class Database:
                 os.fsync(fh.fileno())
             except OSError:
                 pass
-        # Windows can briefly lock the target during concurrent readers; retry replace.
         last_exc = None
         for _ in range(10):
             try:
-                tmp.replace(self.path)
+                os.replace(str(tmp), str(self.path))
                 return
-            except PermissionError as exc:
+            except (PermissionError, FileNotFoundError) as exc:
                 last_exc = exc
                 time.sleep(0.05)
+        if tmp.exists():
+            try:
+                tmp.unlink()
+            except OSError:
+                pass
         if last_exc:
             raise last_exc
 
