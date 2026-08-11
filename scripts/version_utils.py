@@ -91,6 +91,16 @@ def parse_branch(branch: Optional[str] = None) -> Dict[str, str]:
 def resolve_python(version: str) -> str:
     """Resolve interpreter path for a minor version (e.g. '3.10')."""
     if os.name == "nt":
+        candidates = [
+            str(Path.home() / "AppData" / "Local" / "Programs" / "Python" / "Python{}".format(version.replace(".", "")) / "python.exe"),
+            r"C:\Users\WELCOME\AppData\Local\Programs\Python\Python{}\python.exe".format(
+                version.replace(".", "")
+            ),
+            r"C:\Python{}\python.exe".format(version.replace(".", "")),
+        ]
+        for candidate in candidates:
+            if Path(candidate).exists():
+                return candidate
         try:
             result = subprocess.run(
                 ["py", "-V:{}".format(version), "-c", "import sys; print(sys.executable)"],
@@ -103,15 +113,6 @@ def resolve_python(version: str) -> str:
                 return path
         except OSError:
             pass
-        candidates = [
-            r"C:\Users\WELCOME\AppData\Local\Programs\Python\Python{}\python.exe".format(
-                version.replace(".", "")
-            ),
-            r"C:\Python{}\python.exe".format(version.replace(".", "")),
-        ]
-        for candidate in candidates:
-            if Path(candidate).exists():
-                return candidate
     else:
         for name in ("python{}".format(version), "python3.{}".format(version.split(".")[-1])):
             try:
