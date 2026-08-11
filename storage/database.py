@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import json
+import os
 import threading
+import time
 from pathlib import Path
 from typing import Any, Dict, List
 
@@ -46,7 +48,22 @@ class Database:
         tmp = self.path.with_suffix(".tmp")
         with tmp.open("w", encoding="utf-8") as fh:
             json.dump(data, fh, indent=2, default=str)
-        tmp.replace(self.path)
+            fh.flush()
+            try:
+                os.fsync(fh.fileno())
+            except OSError:
+                pass
+        # Windows can briefly lock the target during concurrent readers; retry replace.
+        last_exc = None
+        for _ in range(10):
+            try:
+                tmp.replace(self.path)
+                return
+            except PermissionError as exc:
+                last_exc = exc
+                time.sleep(0.05)
+        if last_exc:
+            raise last_exc
 
     def get_collection(self, name: str) -> List[Dict[str, Any]]:
         with self._lock:
