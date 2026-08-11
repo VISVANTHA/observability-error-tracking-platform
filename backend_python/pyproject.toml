@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "observability-backend"
 version = "1.0.0"
 description = "Observability / Error Tracking Platform backend"
-requires-python = "==3.10.*"
+requires-python = "==3.12.*"
 readme = "README.md"
 authors = [{ name = "Observability Platform" }]
 dependencies = []
