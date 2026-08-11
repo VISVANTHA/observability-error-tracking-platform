@@ -1,7 +1,7 @@
 (function () {
   const cfg = window.OBSERVABILITY_CONFIG || {};
-  const API = cfg.apiBase || "http://127.0.0.1:8080";
-  document.getElementById("api-url").textContent = API;
+  const API = (cfg.apiBase !== undefined && cfg.apiBase !== null) ? cfg.apiBase : "http://127.0.0.1:8080";
+  document.getElementById("api-url").textContent = cfg.backendDirect || API || "http://127.0.0.1:8080";
   // Populate header immediately from config so versions are visible before API responds.
   document.getElementById("branch-name").textContent = cfg.branch || "—";
   document.getElementById("fe-version").textContent = cfg.frontendPython || "—";
@@ -23,7 +23,8 @@
   };
 
   async function api(path) {
-    const res = await fetch(API + path, { headers: { Accept: "application/json" } });
+    const base = API || "";
+    const res = await fetch(base + path, { headers: { Accept: "application/json" } });
     if (!res.ok) throw new Error(path + " -> " + res.status);
     return res.json();
   }
