@@ -2,6 +2,12 @@
   const cfg = window.OBSERVABILITY_CONFIG || {};
   const API = cfg.apiBase || "http://127.0.0.1:8080";
   document.getElementById("api-url").textContent = API;
+  // Populate header immediately from config so versions are visible before API responds.
+  document.getElementById("branch-name").textContent = cfg.branch || "—";
+  document.getElementById("fe-version").textContent = cfg.frontendPython || "—";
+  document.getElementById("be-version").textContent = cfg.backendPython || "—";
+  document.getElementById("app-status").textContent = "starting";
+  document.getElementById("backend-status").textContent = "connecting";
 
   const state = {
     errors: [],
