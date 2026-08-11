@@ -4,9 +4,11 @@ from __future__ import annotations
 
 import json
 import sys
+import urllib.error
+import urllib.request
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from typing import Optional, Tuple
+from typing import Optional
 from urllib.parse import urlparse
 
 from .api_client import ApiClient
@@ -44,6 +46,11 @@ class DashboardHandler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(WEB_DIR), **kwargs)
 
+    def do_OPTIONS(self):  # noqa: N802
+        self.send_response(204)
+        self._cors()
+        self.end_headers()
+
     def do_GET(self):  # noqa: N802
         parsed = urlparse(self.path)
         if parsed.path in ("/", "/index.html"):
@@ -56,7 +63,64 @@ class DashboardHandler(SimpleHTTPRequestHandler):
             return self._send_config_js()
         if parsed.path == "/frontend/health":
             return self._send_json({"status": "ok", "frontend": "running"})
+        if parsed.path == "/api" or parsed.path.startswith("/api/"):
+            backend_path = parsed.path[4:] or "/"
+            return self._proxy("GET", backend_path, parsed.query, None)
         return super().do_GET()
+
+    def do_POST(self):  # noqa: N802
+        parsed = urlparse(self.path)
+        length = int(self.headers.get("Content-Length") or 0)
+        body = self.rfile.read(length) if length else b"{}"
+        path = parsed.path
+        if path == "/api" or path.startswith("/api/"):
+            path = path[4:] or "/"
+        return self._proxy("POST", path, parsed.query, body)
+
+    def _backend_base(self) -> str:
+        cfg = self.config
+        return "http://{}:{}".format(cfg["backend_host"], cfg["backend_port"])
+
+    def _proxy(self, method: str, path: str, query: str, body: Optional[bytes]) -> None:
+        if not path.startswith("/"):
+            path = "/" + path
+        url = self._backend_base() + path
+        if query:
+            url = url + "?" + query
+        headers = {"Accept": "application/json"}
+        if body is not None:
+            headers["Content-Type"] = "application/json"
+        req = urllib.request.Request(url, data=body, headers=headers, method=method)
+        try:
+            with urllib.request.urlopen(req, timeout=10) as resp:
+                payload = resp.read()
+                self.send_response(resp.status)
+                self.send_header("Content-Type", resp.headers.get("Content-Type", "application/json"))
+                self.send_header("Content-Length", str(len(payload)))
+                self._cors()
+                self.end_headers()
+                self.wfile.write(payload)
+        except urllib.error.HTTPError as exc:
+            payload = exc.read()
+            self.send_response(exc.code)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(payload)))
+            self._cors()
+            self.end_headers()
+            self.wfile.write(payload)
+        except Exception as exc:  # noqa: BLE001
+            payload = json.dumps({"error": "backend_unreachable", "detail": str(exc)}).encode("utf-8")
+            self.send_response(502)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(payload)))
+            self._cors()
+            self.end_headers()
+            self.wfile.write(payload)
+
+    def _cors(self) -> None:
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type")
 
     def _send_file(self, name: str, content_type: str) -> None:
         data = (WEB_DIR / name).read_bytes()
@@ -69,9 +133,10 @@ class DashboardHandler(SimpleHTTPRequestHandler):
 
     def _send_config_js(self) -> None:
         cfg = self.config
-        api_base = "http://{}:{}".format(cfg["backend_host"], cfg["backend_port"])
+        # Prefer same-origin proxy so embedded browsers can load dashboard data.
         payload = {
-            "apiBase": api_base,
+            "apiBase": "/api",
+            "backendDirect": "http://{}:{}".format(cfg["backend_host"], cfg["backend_port"]),
             "branch": cfg.get("branch"),
             "frontendPython": "{}.{}.{}".format(*sys.version_info[:3]),
             "backendPython": cfg.get("backend_python"),
